@@ -1,0 +1,18 @@
+# Python & Virtual Environment
+.venv/
+__pycache__/
+*.pyc
+mlruns/
+
+# Datasets & Large Model Weights
+ml/detection/data/
+ml/detection/models/*.pt
+ml/detection/models/*.json
+ml/detection/models/*.pkl
+ml/llm/models/
+*.zip
+*.csv
+
+# Runtime Logs
+logs/
+*.log

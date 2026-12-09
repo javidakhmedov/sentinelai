@@ -1,0 +1,17 @@
+torch
+xgboost
+scikit-learn
+pandas
+numpy
+joblib
+mlflow
+transformers
+datasets
+peft
+accelerate
+bitsandbytes
+trl
+fastapi
+uvicorn
+aiofiles
+pydantic

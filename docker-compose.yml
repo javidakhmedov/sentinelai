@@ -1,0 +1,35 @@
+services:
+  victim:
+    image: bkimminich/juice-shop
+    container_name: victim
+    ports:
+      - "3000:3000"
+    networks:
+      - lab
+
+  suricata:
+    image: jasonish/suricata:latest
+    container_name: suricata
+    network_mode: "service:victim"
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - SYS_NICE
+    command: -i eth0 -s /etc/suricata/local.rules
+    volumes:
+      - ./logs/suricata:/var/log/suricata
+      - ./docker/suricata/local.rules:/etc/suricata/local.rules
+    depends_on:
+      - victim
+
+  attacker:
+    build: ./docker/attacker
+    container_name: attacker
+    networks:
+      - lab
+    depends_on:
+      - victim
+
+networks:
+  lab:
+    driver: bridge
